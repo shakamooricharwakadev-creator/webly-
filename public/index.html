@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Webly – Websites for shops, gifts and celebrations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+ <a class="logo" href="#top" aria-label="Webly home">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="var(--brand)"/><path d="M10 14l6 20 8-14 8 14 6-20" fill="none" stroke="var(--brand-ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="10" r="4" fill="#FFC22E"/></svg>
+  Webly
+ </a>
+ <nav><a href="#packages">Packages</a><a href="#compare">Compare</a><a href="#safe">Security</a><a class="btn" href="#contact" style="color:var(--brand-ink);margin-left:20px">Get a quote</a></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div>
+  <h1>Your shop, online and always open.</h1>
+  <p>Webly builds websites for shops, gift stores and special moments. Pick the package that fits your business today and upgrade when you grow.</p>
+  <div class="row"><a class="btn" href="#packages">See packages</a><a class="btn ghost" href="#contact">Talk to us</a></div>
+ </div>
+ <div class="demo" aria-live="polite">
+  <small>Try it: live stock in the Powerful package</small>
+  <div class="item"><div class="thumb" aria-hidden="true">🍫</div><div><b>Dark chocolate box</b><small>Item scanned by QR code</small></div></div>
+  <div class="stock" id="count">12</div>
+  <small>left in stock</small>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="row"><button class="btn" id="buy">A customer buys one</button><button class="btn ghost" id="scan">Scan to re-add 5</button></div>
+  <p id="msg">Every shopper sees the same number, updated the moment someone buys.</p>
+ </div>
+</div>
+
+<section id="packages">
+ <div class="head"><h2>Choose your shop website</h2><p>Three packages for shops. Each one includes everything in the one before it.</p></div>
+ <div class="plans">
+  <article class="plan">
+   <h3>Basic</h3>
+   <p class="for">For small shops that want to show what they sell and take orders.</p>
+   <ul>
+    <li>Product list that shows what is available</li>
+    <li>Shop details, photos and contact</li>
+    <li class="new">Customers order from the website</li>
+    <li class="new">Shopkeeper sees each order and packs it</li>
+    <li class="new">Admin panel that only the owner can open</li>
+    <li>Works well on phones</li>
+   </ul>
+   <a class="btn ghost" href="#contact">Ask about Basic</a>
+  </article>
+  <article class="plan">
+   <h3>Medium</h3>
+   <p class="for">For shops that change their products often and want to manage them alone.</p>
+   <ul>
+    <li>Everything in Basic</li>
+    <li class="new">Shopkeeper adds and edits items by hand</li>
+    <li class="new">Change prices, photos and categories anytime</li>
+    <li>Order list with status: new, packed, delivered</li>
+   </ul>
+   <a class="btn ghost" href="#contact">Ask about Medium</a>
+  </article>
+  <article class="plan top">
+   <h3>Powerful</h3>
+   <p class="for">For busy shops that want an experience like Swiggy Instamart.</p>
+   <ul>
+    <li>Everything in Medium</li>
+    <li class="new">Scan an item’s QR code to add or update it</li>
+    <li class="new">Shows how many of each product are left</li>
+    <li class="new">Stock drops for every shopper when someone buys</li>
+    <li class="new">Re-add stock in a few taps</li>
+    <li class="new">Secure online payments</li>
+   </ul>
+   <a class="btn" href="#contact">Ask about Powerful</a>
+  </article>
+ </div>
+
+ <div class="gift">
+  <div>
+   <h3>Gifts and celebrations</h3>
+   <p>A separate kind of website for gift shops and personal moments. Share one link and make someone’s day.</p>
+   <a class="btn" href="#contact">Plan a gift site</a>
+  </div>
+  <ul>
+   <li>Gift shop store</li><li>Proposal page</li><li>Birthday wishes</li><li>Anniversary page</li>
+  </ul>
+ </div>
+</section>
+
+<section id="compare">
+ <div class="head"><h2>Compare at a glance</h2></div>
+ <div class="tablewrap"><table>
+  <thead><tr><th>Feature</th><th>Basic</th><th>Medium</th><th>Powerful</th></tr></thead>
+  <tbody>
+   <tr><td>Show products and shop details</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+   <tr><td>Customers place orders</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+   <tr><td>Shopkeeper adds items by hand</td><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+   <tr><td>QR code scanning for items</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td></tr>
+   <tr><td>Live stock count for shoppers</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td></tr>
+   <tr><td>Admin panel (owner only)</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+   <tr><td>Secure payments</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<section id="safe">
+ <div class="head"><h2>Built to keep customers safe</h2></div>
+ <div class="safe">
+  <div><b>Private by default</b><span>One customer can never see another customer’s details or orders.</span></div>
+  <div><b>Admin only</b><span>Only the shop owner can log in to the admin panel and change stock.</span></div>
+  <div><b>Secure payments</b><span>Payments go through a trusted payment provider, never through plain forms.</span></div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="contact">
+  <h2>Book your website</h2>
+  <p>Choose a package and tell us what you need. Your details go straight to the Webly team, and we reply with a plan and a quote.</p>
+  <div class="fields">
+   <div><label for="fn">Your name</label><input id="fn" autocomplete="name"></div>
+   <div><label for="fp">Mobile number</label><input id="fp" type="tel" autocomplete="tel"></div>
+   <div class="full"><label for="fk">Package</label><select id="fk"><option>Basic shop website</option><option>Medium shop website</option><option>Powerful shop website</option><option>Gift, proposal or birthday website</option></select></div>
+   <div class="full"><label for="fw">What do you want?</label><textarea id="fw" placeholder="Shop type, products, ideas, deadline"></textarea></div>
+  </div>
+  <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="err" id="err" role="alert"></p>
+  <div class="send"><button class="btn" id="sendbk" type="button">Send booking</button><button class="btn wa" id="sendwa" type="button">Send on WhatsApp</button><button class="btn tg" id="sendtg" type="button">Send on Telegram</button><button class="btn ghost" id="sendem" type="button">Send by email</button></div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="call"><span>Prefer to talk? Call us.</span><a id="lnk-call" href="#" hidden>Call us</a><a id="lnk-wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a><a id="lnk-tg" href="#" target="_blank" rel="noopener" hidden>Telegram</a><a id="lnk-ig" href="#" target="_blank" rel="noopener" hidden>Instagram</a></div>
+ © Webly. Websites made with care.
+</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

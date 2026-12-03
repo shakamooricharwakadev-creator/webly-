@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Webly Admin</title>
+<style>
+:root{--bg:#F6F7FB;--card:#fff;--ink:#16163A;--muted:#5A5B7A;--line:#DFE1EE;--brand:#3A3FD6;--on:#fff;--bad:#C23A1E;--ok:#0E8A5F;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1024;--card:#191A38;--ink:#F1F1FA;--muted:#A3A5C8;--line:#2C2E57;--brand:#8E92FF;--on:#0F1024;--bad:#FF8A70;--ok:#46D6A0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:0 0 14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px;margin-top:18px}
+label{display:block;font-weight:600;margin:14px 0 4px}small{color:var(--muted);display:block;margin-top:3px}
+input{width:100%;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+button{background:var(--brand);color:var(--on);border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#msg{min-height:1.5em;margin-top:12px;font-weight:600}.bad{color:var(--bad)}.good{color:var(--ok)}
+.bk{border-top:1px solid var(--line);padding:12px 0}.bk:first-child{border-top:0}.bk b{display:block}.bk span{color:var(--muted);font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><div><h1>Webly Admin</h1><span style="color:var(--muted)">Private. Owner only.</span></div><button class="ghost" id="logout" hidden>Log out</button></div>
+
+ <section class="card" id="login" hidden>
+  <h2>Log in</h2>
+  <label for="pw">Password</label>
+  <input id="pw" type="password" autocomplete="current-password">
+  <div class="row"><button id="go">Log in</button></div>
+ </section>
+
+ <div id="panel" hidden>
+  <section class="card">
+   <h2>Contact details shown on the website</h2>
+   <div id="fields"></div>
+   <div class="row"><button id="save">Save</button><button class="ghost" id="test">Send test Telegram message</button></div>
+  </section>
+  <section class="card"><h2>Latest bookings</h2><div id="bookings">Loading…</div></section>
+ </div>
+ <p id="msg" role="alert"></p>
+</main>
+<script src="/admin/admin.js"></script>
+</body>
+</html>
