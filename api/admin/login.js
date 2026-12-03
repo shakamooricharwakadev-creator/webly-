@@ -1,5 +1,5 @@
 'use strict';
-const u = require('../../lib/util');
+ const u = require('../../lib/util');
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return u.send(res, 405, { error: 'Method not allowed' });
   if (!u.sameOrigin(req)) return u.send(res, 403, { error: 'Forbidden' });
