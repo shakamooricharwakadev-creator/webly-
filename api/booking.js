@@ -1,6 +1,6 @@
 'use strict';
 const u = require('../lib/util');
-const PACKAGES = ['Basic shop website', 'Medium shop website', 'Powerful shop website', 'Gift, proposal or birthday website'];
+const PACKAGES = ['Basic shop website', 'Medium shop website', 'Powerful shop website', 'Gift, proposal or birthday website', 'School and college website'];
 const strip = (s) => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim(); // remove control chars
 
 module.exports = async (req, res) => {
