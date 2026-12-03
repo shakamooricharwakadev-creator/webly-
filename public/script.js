@@ -1,6 +1,7 @@
 (function(){
  var max=12,n=12;
  var c=document.getElementById('count'),f=document.getElementById('fill'),b=document.getElementById('buy'),m=document.getElementById('msg');
+ document.querySelector('.school .btn').addEventListener('click',function(){$('fk').selectedIndex=4;});
  function draw(){
   c.textContent=n;c.classList.toggle('low',n<=3);
   f.style.width=Math.min(100,n/max*100)+'%';f.style.background=n<=3?'#D9482B':'';
