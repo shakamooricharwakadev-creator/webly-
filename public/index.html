@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Webly – Websites for shops, gifts and celebrations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
 <header>
  <a class="logo" href="#top" aria-label="Webly home">
-  <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="var(--brand)"/><path d="M10 14l6 20 8-14 8 14 6-20" fill="none" stroke="var(--brand-ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="10" r="4" fill="#FFC22E"/></svg>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#3A3FD6"/><path d="M10 14l6 20 8-14 8 14 6-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="10" r="4" fill="#FFC22E"/></svg>
   Webly
  </a>
- <nav><a href="#packages">Packages</a><a href="#compare">Compare</a><a href="#safe">Security</a><a class="btn" href="#contact" style="color:var(--brand-ink);margin-left:20px">Get a quote</a></nav>
+ <nav><a href="#packages">Packages</a><a href="#compare">Compare</a><a href="/pricing">Price details</a><a href="#safe">Security</a><a class="btn" href="#contact" style="color:var(--brand-ink);margin-left:26px">Get a quote</a></nav>
 </header>
 
 <main id="top">
@@ -25,16 +25,7 @@
   <p>Webly builds websites for shops, gift stores and special moments. Pick the package that fits your business today and upgrade when you grow.</p>
   <div class="row"><a class="btn" href="#packages">See packages</a><a class="btn ghost" href="#contact">Talk to us</a></div>
  </div>
- <div class="demo" aria-live="polite">
-  <small>Try it: live stock in the Powerful package</small>
-  <div class="item"><div class="thumb" aria-hidden="true">🍫</div><div><b>Dark chocolate box</b><small>Item scanned by QR code</small></div></div>
-  <div class="stock" id="count">12</div>
-  <small>left in stock</small>
-  <div class="bar"><i id="fill"></i></div>
-  <div class="row"><button class="btn" id="buy">A customer buys one</button><button class="btn ghost" id="scan">Scan to re-add 5</button></div>
-  <p id="msg">Every shopper sees the same number, updated the moment someone buys.</p>
- </div>
-</div>
+ 
 
 <section id="packages">
  <div class="head"><h2>Choose your shop website</h2><p>Three packages for shops. Each one includes everything in the one before it.</p></div>
@@ -78,6 +69,8 @@
   </article>
  </div>
 
+ <p class="more"><a class="btn ghost" href="/pricing">Price details</a></p>
+
  <div class="gift">
   <div>
    <h3>Gifts and celebrations</h3>
@@ -89,19 +82,18 @@
   </ul>
  </div>
 </section>
- 
-<div class="gift school">
-  <div>
-    <h3>School and college</h3>
-    <p>A clear website for your institution: admissions, notices, results and contact, with an owner-only admin panel.</p>
-    <a class="btn" href="#contact">Plan a school site</a>
-  </div>
-  <ul>
-    <li>Admissions enquiry</li><li>Notice board</li><li>Courses and fees</li><li>Results and events</li>
-  </ul>
-</div>
-<script src="script.js"></script>
-</body>
+
+<section id="events">
+ <div class="head"><h2>Weddings, schools and colleges</h2><p>Websites for big moments and for institutions. Share one link with every guest, parent or student.</p></div>
+ <div class="occs">
+  <div class="occ"><h3>Wedding invitations</h3><p>An invitation website with your story, event timings, venue maps, photo gallery and guest RSVP.</p></div>
+  <div class="occ"><h3>Birthday pages</h3><p>A bright page with party details, photos, wishes from friends and a simple RSVP.</p></div>
+  <div class="occ"><h3>School websites</h3><p>Admissions enquiry, notice board, events, teachers, gallery and fee details for parents.</p></div>
+  <div class="occ"><h3>College websites</h3><p>Courses, departments, faculty, admissions, placements, results and notices for students.</p></div>
+ </div>
+ <p class="more"><a class="btn ghost" href="/pricing#events">See prices</a></p>
+</section>
+
 <section id="compare">
  <div class="head"><h2>Compare at a glance</h2></div>
  <div class="tablewrap"><table>
@@ -134,7 +126,7 @@
   <div class="fields">
    <div><label for="fn">Your name</label><input id="fn" autocomplete="name"></div>
    <div><label for="fp">Mobile number</label><input id="fp" type="tel" autocomplete="tel"></div>
-   <div class="full"><label for="fk">Package</label><select id="fk"><option>Basic shop website</option><option>Medium shop website</option><option>Powerful shop website</option><option>Gift, proposal or birthday website</option><option>School and college website</option></select></div>
+   <div class="full"><label for="fk">Package</label><select id="fk"><option>Basic shop website</option><option>Medium shop website</option><option>Powerful shop website</option><option>Gift, proposal or birthday website</option><option>Wedding invitation website</option><option>Birthday invitation page</option><option>School website</option><option>College website</option></select></div>
    <div class="full"><label for="fw">What do you want?</label><textarea id="fw" placeholder="Shop type, products, ideas, deadline"></textarea></div>
   </div>
   <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
