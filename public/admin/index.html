@@ -40,10 +40,35 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
    <div id="fields"></div>
    <div class="row"><button id="save">Save</button><button class="ghost" id="test">Send test Telegram message</button></div>
   </section>
+  <section class="card">
+   <h2>Prices on the Price details page</h2>
+   <small>Type the market price. The page shows our price automatically, minus the discount, ending in 99.</small>
+   <label for="p_discount">Discount (%)</label>
+   <input id="p_discount" inputmode="numeric" autocomplete="off" maxlength="2">
+   <h2 style="margin-top:22px">Packages</h2>
+   <div id="pkgPrices"></div>
+   <h2 style="margin-top:22px">Add-ons</h2>
+   <div id="addonPrices"></div>
+   <div class="row"><button id="savePrices">Save prices</button></div>
+  </section>
+  <section class="card">
+   <h2>Coupon codes</h2>
+   <small>Customers type a code on the Price details page to get a discount. Add codes, then press Save coupons.</small>
+   <div id="couponList">Loading…</div>
+   <label for="c_code">New code (letters and numbers)</label>
+   <input id="c_code" maxlength="20" autocomplete="off">
+   <label for="c_type">Type</label>
+   <select id="c_type"><option value="percent">Percent off</option><option value="flat">Rupees off</option></select>
+   <label for="c_value">Value (percent or rupees)</label>
+   <input id="c_value" inputmode="numeric" maxlength="6" autocomplete="off">
+   <label for="c_exp">Valid until (optional, like 2026-12-31)</label>
+   <input id="c_exp" maxlength="10" autocomplete="off">
+   <div class="row"><button id="addCoupon" type="button">Add code</button><button id="saveCoupons" type="button">Save coupons</button></div>
+  </section>
   <section class="card"><h2>Latest bookings</h2><div id="bookings">Loading…</div></section>
  </div>
  <p id="msg" role="alert"></p>
 </main>
-<script src="/admin/admin.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>
