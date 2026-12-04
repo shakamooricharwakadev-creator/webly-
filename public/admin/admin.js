@@ -29,6 +29,73 @@
     box.appendChild(l); box.appendChild(i); box.appendChild(s);
   });
 
+
+  /* ---------- prices ---------- */
+  var PKG_NAMES = { basic: 'Basic', medium: 'Medium', powerful: 'Powerful', wedding: 'Wedding invitation website', birthday: 'Birthday invitation page', school: 'School website', college: 'College website' };
+  var ADDON_NAMES = { pay: 'Online payments', alerts: 'WhatsApp + Telegram alerts', qr: 'QR code scanning', stock: 'Live stock count', domain: 'Domain + hosting (1 year)', logo: 'Logo and brand kit', seo: 'Google search setup', coupon: 'Discount coupons', invoice: 'GST invoice PDF', delivery: 'Delivery tracking', lang: 'Telugu / Hindi / English', pwa: 'Install as a phone app', reviews: 'Customer reviews and ratings', accounts: 'Customer accounts (like Amazon)', care: 'Care plan (per month)' };
+
+  function priceRow(parent, id, label) {
+    var l = document.createElement('label'); l.htmlFor = 'pr_' + id; l.textContent = label + ' (market price in rupees)';
+    var i = document.createElement('input'); i.id = 'pr_' + id; i.inputMode = 'numeric'; i.autocomplete = 'off'; i.maxLength = 8;
+    parent.appendChild(l); parent.appendChild(i);
+  }
+  function digits(v) { return String(v || '').replace(/[^\d]/g, ''); }
+
+  function loadPrices() {
+    api('/api/admin/prices', 'GET').then(function (r) {
+      if (!r.ok) return;
+      var pk = $('pkgPrices'), ad = $('addonPrices'); pk.textContent = ''; ad.textContent = '';
+      $('p_discount').value = r.j.discount;
+      (r.j.packages || []).forEach(function (x) { priceRow(pk, 'pkg_' + x.id, PKG_NAMES[x.id] || x.id); $('pr_pkg_' + x.id).value = x.market; });
+      (r.j.addons || []).forEach(function (x) { priceRow(ad, 'add_' + x.id, ADDON_NAMES[x.id] || x.id); $('pr_add_' + x.id).value = x.market; });
+    });
+  }
+  $('savePrices').addEventListener('click', function () {
+    var body = { discount: digits($('p_discount').value), packages: [], addons: [] };
+    Object.keys(PKG_NAMES).forEach(function (id) { var el = $('pr_pkg_' + id); if (el) body.packages.push({ id: id, market: digits(el.value) }); });
+    Object.keys(ADDON_NAMES).forEach(function (id) { var el = $('pr_add_' + id); if (el) body.addons.push({ id: id, market: digits(el.value) }); });
+    api('/api/admin/prices', 'POST', body).then(function (r) {
+      if (r.ok) msg('Prices saved. The Price details page updates within a minute.', true);
+      else if (r.status === 401) showLogin();
+      else msg(r.j.error || 'Could not save prices.');
+    });
+  });
+
+
+  /* ---------- coupons ---------- */
+  var coupons = [];
+  function renderCoupons() {
+    var b = $('couponList'); b.textContent = '';
+    if (!coupons.length) { b.textContent = 'No coupon codes yet.'; return; }
+    coupons.forEach(function (c, i) {
+      var d = document.createElement('div'); d.className = 'bk';
+      var t = document.createElement('b');
+      t.textContent = c.code + '  |  ' + (c.type === 'percent' ? c.value + '% off' : '\u20B9' + c.value + ' off') + '  |  ' + (c.expires ? 'until ' + c.expires : 'no expiry');
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = 'Remove';
+      x.addEventListener('click', function () { coupons.splice(i, 1); renderCoupons(); });
+      d.appendChild(t); d.appendChild(document.createTextNode(' ')); d.appendChild(x); b.appendChild(d);
+    });
+  }
+  function loadCoupons() {
+    api('/api/admin/coupons', 'GET').then(function (r) { if (r.ok) { coupons = r.j.coupons || []; renderCoupons(); } });
+  }
+  $('addCoupon').addEventListener('click', function () {
+    var code = $('c_code').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    var val = Number($('c_value').value.replace(/[^\d]/g, ''));
+    if (code.length < 3) return msg('Code needs at least 3 letters or numbers.');
+    if (!val) return msg('Type the discount value.');
+    coupons.push({ code: code, type: $('c_type').value, value: val, expires: $('c_exp').value.trim() });
+    $('c_code').value = ''; $('c_value').value = ''; $('c_exp').value = '';
+    renderCoupons(); msg('Added. Press Save coupons to make it live.', true);
+  });
+  $('saveCoupons').addEventListener('click', function () {
+    api('/api/admin/coupons', 'POST', { coupons: coupons }).then(function (r) {
+      if (r.ok) { coupons = r.j.coupons; renderCoupons(); msg('Coupons saved.', true); }
+      else if (r.status === 401) showLogin();
+      else msg(r.j.error || 'Could not save coupons.');
+    });
+  });
+
   function showLogin() { $('login').hidden = false; $('panel').hidden = true; $('logout').hidden = true; }
   function showPanel() { $('login').hidden = true; $('panel').hidden = false; $('logout').hidden = false; load(); }
 
@@ -38,6 +105,8 @@
       if (!r.ok) return msg(r.j.error || 'Could not load.');
       FIELDS.forEach(function (f) { $('f_' + f[0]).value = r.j[f[0]] || ''; });
     });
+    loadPrices();
+    loadCoupons();
     api('/api/admin/bookings', 'GET').then(function (r) {
       var b = $('bookings'); b.textContent = '';
       var list = (r.j && r.j.bookings) || [];
