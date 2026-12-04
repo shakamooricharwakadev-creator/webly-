@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Webly – Price details</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Hind:wght@400;500;600" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.coupon{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.coupon label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a6252}
+.coupon input{padding:7px 0;width:170px;background:transparent;border:0;border-bottom:1px solid #a89480;color:#2a1a14;font:500 17px var(--sans);text-transform:uppercase;border-radius:0}
+.coupon input:focus{outline:none;border-bottom-color:#8a1c3a}
+.coupon .btn.ghost{color:#8a1c3a;border-color:#8a1c3a;padding:9px 18px}
+#couponMsg{font-size:14px;color:#5a463a}#couponMsg.good{color:#1b6b45}#couponMsg.bad{color:#a8321a}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <a class="logo" href="/" aria-label="Webly home">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#3A3FD6"/><path d="M10 14l6 20 8-14 8 14 6-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="10" r="4" fill="#FFC22E"/></svg>
+  Webly
+ </a>
+ <nav><a href="/#packages">Packages</a><a href="/">Home</a><a class="btn" href="/#contact" style="color:var(--brand-ink);margin-left:26px">Get a quote</a></nav>
+</header>
+<main>
+<div class="phero">
+ <h1>Price details</h1>
+ <p>We checked what agencies and freelancers in India charge for the same work, then charged <span id="disc">10</span>% less. Pick a package, add what you need, and your bill is at the bottom.</p>
+</div>
+<p class="glabel">Shop websites</p>
+<div id="pkgList"></div>
+<p class="fine">All prices are one time, in rupees. Every package includes an owner-only admin panel, a mobile-friendly design, a free security padlock (SSL), WhatsApp and call buttons, order details sent to you, and 30 days of free fixes.</p>
+
+<section id="events">
+ <div class="head"><h2>Weddings, schools and colleges</h2><p>Websites for big moments and for institutions. One link to share with every guest, parent or student.</p></div>
+ <div id="eventList"></div>
+</section>
+
+<section id="addons">
+ <div class="head"><h2>Add-ons</h2><p>Tick what you want and the invoice updates. If your package already has it, it says included.</p></div>
+ <ul class="ledger" id="addonList"></ul>
+</section>
+
+<section id="bill">
+ <div class="head"><h2>Your invoice</h2></div>
+ <div class="invoice" id="invoice" aria-live="polite">
+  <div class="inv-top">
+   <div class="co"><strong id="coName">Webly</strong><span id="coAddr"></span><span id="coGst"></span><span id="coContact"></span></div>
+   <div class="meta"><h3>INVOICE</h3><span>Invoice no: <b id="invNo"></b></span><span>Date: <b id="invDate"></b></span><span>Valid for 15 days</span></div>
+  </div>
+  <div class="inv-to">
+   <div><label for="custName">Bill to</label><input id="custName" placeholder="Customer name" autocomplete="name"><input id="custPhone" type="tel" placeholder="Mobile number" autocomplete="tel"></div>
+   <div><label for="pkgSelect">Website</label><select id="pkgSelect"></select></div>
+  </div>
+  <table class="inv-table">
+   <thead><tr><th>#</th><th>Description</th><th>Amount</th></tr></thead>
+   <tbody id="lines"></tbody>
+   <tfoot id="foot"></tfoot>
+  </table>
+  <p class="inv-note" id="monthly"></p>
+  <p class="inv-note">Terms: 50% advance to start, 50% when you approve the finished website. Final price is confirmed after we talk about your shop.</p>
+  <div class="coupon no-print"><label for="couponCode">Coupon code</label><input id="couponCode" maxlength="20" autocomplete="off"><button class="btn ghost" id="couponBtn" type="button">Apply</button><span id="couponMsg" role="status"></span></div>
+  <div class="inv-actions no-print">
+   <button class="btn" id="printBtn" type="button">Print or save as PDF</button>
+   <a class="btn ghost" id="waBtn" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+  </div>
+  <p class="offer no-print">Call us for a special offer. We love a good chat.</p>
+ </div>
+</section>
+
+<section>
+ <div class="head"><h2>How we work</h2></div>
+ <ol class="terms">
+  <li>50% advance to start, 50% when you approve the finished website.</li>
+  <li>Delivery takes about 7 days for Basic, 14 for Medium and 25 for Powerful.</li>
+  <li>Domain and hosting are not included unless you tick that add-on. Payment gateways may charge their own small fee per transaction.</li>
+  <li>You can move from Basic to Medium to Powerful later and pay only the difference.</li>
+ </ol>
+</section>
+</main>
+<footer>
+ <div class="call"><span>Prefer to talk? Call us.</span><a id="lnk-call" href="#" hidden>Call us</a><a id="lnk-wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a><a id="lnk-tg" href="#" target="_blank" rel="noopener" hidden>Telegram</a><a id="lnk-ig" href="#" target="_blank" rel="noopener" hidden>Instagram</a></div>
+ © Webly. Websites made with care.
+</footer>
+</div>
+<script src="pricing.js"></script>
+</body>
+</html>
