@@ -42,11 +42,11 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
   </section>
   <section class="card">
    <h2>Prices on the Price details page</h2>
-   <small>Type the market price. The page shows our price automatically, minus the discount, ending in 99.</small>
-   <label for="p_discount">Discount (%)</label>
-   <input id="p_discount" inputmode="numeric" autocomplete="off" maxlength="2">
-   <h2 style="margin-top:22px">Packages</h2>
-   <div id="pkgPrices"></div>
+   <small>Type the final price the customer pays, in rupees. The page updates within a minute.</small>
+   <label for="p_base">Base website (every shop type)</label>
+   <input id="p_base" inputmode="numeric" autocomplete="off" maxlength="7">
+   <h2 style="margin-top:22px">Invitations and institutions</h2>
+   <div id="specPrices"></div>
    <h2 style="margin-top:22px">Add-ons</h2>
    <div id="addonPrices"></div>
    <div class="row"><button id="savePrices">Save prices</button></div>
@@ -69,6 +69,6 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
  </div>
  <p id="msg" role="alert"></p>
 </main>
-<script src="admin/admin.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>
