@@ -1,7 +1,6 @@
 (function(){
  var max=12,n=12;
  var c=document.getElementById('count'),f=document.getElementById('fill'),b=document.getElementById('buy'),m=document.getElementById('msg');
- document.querySelector('.school .btn').addEventListener('click',function(){$('fk').selectedIndex=4;});
  function draw(){
   c.textContent=n;c.classList.toggle('low',n<=3);
   f.style.width=Math.min(100,n/max*100)+'%';f.style.background=n<=3?'#D9482B':'';
@@ -15,9 +14,6 @@
 (function(){
  var $=function(i){return document.getElementById(i)};
  var C={};
- var map={Basic:0,Medium:1,Powerful:2};
- document.querySelectorAll('.plan .btn').forEach(function(a){a.addEventListener('click',function(){var t=a.closest('.plan').querySelector('h3').textContent;$('fk').selectedIndex=map[t]||0;});});
- document.querySelector('.gift .btn').addEventListener('click',function(){$('fk').selectedIndex=3;});
  function show(t,ok){var e=$('err');e.textContent=t;e.classList.toggle('ok',!!ok);}
 
  /* Contact details come from the server (set in the admin panel) */
@@ -28,6 +24,7 @@
   set('lnk-tg',C.telegram?'https://t.me/'+C.telegram:'');
   set('lnk-ig',C.instagram?'https://instagram.com/'+C.instagram:'');
  }
+ fetch('/api/prices').then(function(r){return r.ok?r.json():null;}).then(function(p){if(p&&p.base&&$('basePrice'))$('basePrice').textContent='\u20B9'+Number(p.base).toLocaleString('en-IN');}).catch(function(){});
  fetch('/api/config').then(function(r){return r.ok?r.json():{};}).then(function(j){C=j||{};links();}).catch(function(){});
 
  function data(){
@@ -56,3 +53,4 @@
  $('sendtg').addEventListener('click',function(){var d=data();if(!d)return;if(!C.telegram){show('Telegram is not available right now.');return;}window.open('https://t.me/'+C.telegram+'?text='+encodeURIComponent(text(d)),'_blank','noopener');});
  $('sendem').addEventListener('click',function(){var d=data();if(!d)return;if(!C.email){show('Email is not available right now.');return;}location.href='mailto:'+C.email+'?subject='+encodeURIComponent('New Webly booking')+'&body='+encodeURIComponent(text(d));});
 })();
+
