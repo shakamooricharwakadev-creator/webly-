@@ -1,6 +1,6 @@
 'use strict';
 const u = require('../lib/util');
-const PACKAGES = ['Basic shop website', 'Medium shop website', 'Powerful shop website', 'Gift, proposal or birthday website', 'School and college website'];
+const PACKAGES = ["Clothing shop", "Kirana shop", "Printing and designing shop", "Dry cleaning shop", "Other shop", "Wedding invitation website", "Birthday invitation page", "School website", "College website"];
 const strip = (s) => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim(); // remove control chars
 
 module.exports = async (req, res) => {
@@ -23,7 +23,7 @@ module.exports = async (req, res) => {
   const details = strip(b.details || '');
   if (name.length < 2 || name.length > 80) return u.send(res, 400, { error: 'Please enter your name.' });
   if (!/^[0-9+()\s-]{7,20}$/.test(phone)) return u.send(res, 400, { error: 'Please enter a valid mobile number.' });
-  if (!PACKAGES.includes(pkg)) return u.send(res, 400, { error: 'Please choose a package.' });
+  if (!PACKAGES.includes(pkg)) return u.send(res, 400, { error: 'Please choose your shop or website type.' });
   if (details.length > 1000) return u.send(res, 400, { error: 'Details are too long (max 1000 characters).' });
 
   const booking = { name, phone, pkg, details, at: new Date().toISOString() };
