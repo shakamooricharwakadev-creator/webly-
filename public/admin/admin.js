@@ -31,36 +31,35 @@
 
 
   /* ---------- prices ---------- */
-  var PKG_NAMES = { basic: 'Basic', medium: 'Medium', powerful: 'Powerful', wedding: 'Wedding invitation website', birthday: 'Birthday invitation page', school: 'School website', college: 'College website' };
-  var ADDON_NAMES = { pay: 'Online payments', alerts: 'WhatsApp + Telegram alerts', qr: 'QR code scanning', stock: 'Live stock count', domain: 'Domain + hosting (1 year)', logo: 'Logo and brand kit', seo: 'Google search setup', coupon: 'Discount coupons', invoice: 'GST invoice PDF', delivery: 'Delivery tracking', lang: 'Telugu / Hindi / English', pwa: 'Install as a phone app', reviews: 'Customer reviews and ratings', accounts: 'Customer accounts (like Amazon)', care: 'Care plan (per month)' };
+  var SPEC_NAMES = {"wedding": "Wedding invitation website", "birthday": "Birthday invitation page", "school": "School website", "college": "College website"};
+  var ADDON_NAMES = {"order": "Online ordering", "addprod": "Add and edit products yourself", "photos": "Product photos from your phone", "status": "Order status and customer list", "pay": "Online payments", "qr": "QR code scanning", "stock": "Live stock count", "accounts": "Customer accounts, like Amazon", "reviews": "Customer reviews and ratings", "coupon": "Discount coupons and offers", "alerts": "WhatsApp and Telegram order alerts", "invoice": "GST invoice PDF", "delivery": "Delivery tracking", "gallery": "Photo gallery", "sizecolor": "Size and colour options", "arrivals": "New arrivals section", "weightopt": "Weight and quantity options", "slots": "Home delivery slots", "khata": "Monthly khata (credit ledger)", "quotefile": "Quote request with file upload", "ratelist": "Price list by size and quantity", "portfolio": "Past work gallery", "proof": "Online proof approval", "trackprint": "Order tracking", "pickup": "Pickup and delivery slots", "garment": "Price list per garment", "trackdc": "Order tracking", "ready": "Clothes ready reminder", "monthly": "Monthly plan for regular customers", "feepay": "Online fee payment", "login": "Student and parent login", "calendar": "Events calendar", "album": "Guest photo album", "music": "Music and countdown", "chatbot": "AI voice chatbot", "seo": "Google search setup", "pwa": "Install as a phone app", "domain": "Domain and hosting, 1 year", "logo": "Logo and brand kit", "lang": "Telugu, Hindi and English", "care": "Care plan, per month"};
 
   function priceRow(parent, id, label) {
-    var l = document.createElement('label'); l.htmlFor = 'pr_' + id; l.textContent = label + ' (market price in rupees)';
-    var i = document.createElement('input'); i.id = 'pr_' + id; i.inputMode = 'numeric'; i.autocomplete = 'off'; i.maxLength = 8;
+    var l = document.createElement('label'); l.htmlFor = 'pr_' + id; l.textContent = label + ' (rupees)';
+    var i = document.createElement('input'); i.id = 'pr_' + id; i.inputMode = 'numeric'; i.autocomplete = 'off'; i.maxLength = 7;
     parent.appendChild(l); parent.appendChild(i);
   }
-  function digits(v) { return String(v || '').replace(/[^\d]/g, ''); }
+  function digits(v) { return String(v || '').replace(/[^\\d]/g, ''); }
 
   function loadPrices() {
     api('/api/admin/prices', 'GET').then(function (r) {
       if (!r.ok) return;
-      var pk = $('pkgPrices'), ad = $('addonPrices'); pk.textContent = ''; ad.textContent = '';
-      $('p_discount').value = r.j.discount;
-      (r.j.packages || []).forEach(function (x) { priceRow(pk, 'pkg_' + x.id, PKG_NAMES[x.id] || x.id); $('pr_pkg_' + x.id).value = x.market; });
-      (r.j.addons || []).forEach(function (x) { priceRow(ad, 'add_' + x.id, ADDON_NAMES[x.id] || x.id); $('pr_add_' + x.id).value = x.market; });
+      var sp = $('specPrices'), ad = $('addonPrices'); sp.textContent = ''; ad.textContent = '';
+      $('p_base').value = r.j.base;
+      Object.keys(SPEC_NAMES).forEach(function (k) { priceRow(sp, 'spec_' + k, SPEC_NAMES[k]); $('pr_spec_' + k).value = (r.j.specials || {})[k]; });
+      (r.j.addons || []).forEach(function (x) { priceRow(ad, 'add_' + x.id, ADDON_NAMES[x.id] || x.id); $('pr_add_' + x.id).value = x.price; });
     });
   }
   $('savePrices').addEventListener('click', function () {
-    var body = { discount: digits($('p_discount').value), packages: [], addons: [] };
-    Object.keys(PKG_NAMES).forEach(function (id) { var el = $('pr_pkg_' + id); if (el) body.packages.push({ id: id, market: digits(el.value) }); });
-    Object.keys(ADDON_NAMES).forEach(function (id) { var el = $('pr_add_' + id); if (el) body.addons.push({ id: id, market: digits(el.value) }); });
+    var body = { base: digits($('p_base').value), specials: {}, addons: [] };
+    Object.keys(SPEC_NAMES).forEach(function (k) { var el = $('pr_spec_' + k); if (el) body.specials[k] = digits(el.value); });
+    Object.keys(ADDON_NAMES).forEach(function (id) { var el = $('pr_add_' + id); if (el) body.addons.push({ id: id, price: digits(el.value) }); });
     api('/api/admin/prices', 'POST', body).then(function (r) {
       if (r.ok) msg('Prices saved. The Price details page updates within a minute.', true);
       else if (r.status === 401) showLogin();
       else msg(r.j.error || 'Could not save prices.');
     });
   });
-
 
   /* ---------- coupons ---------- */
   var coupons = [];
