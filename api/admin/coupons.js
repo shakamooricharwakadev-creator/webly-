@@ -1,4 +1,4 @@
-use strict';
+'use strict';
 const u = require('../../lib/util');
 module.exports = async (req, res) => {
   if (req.method === 'GET') {
