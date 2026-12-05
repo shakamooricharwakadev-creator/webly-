@@ -39,7 +39,7 @@
     var i = document.createElement('input'); i.id = 'pr_' + id; i.inputMode = 'numeric'; i.autocomplete = 'off'; i.maxLength = 7;
     parent.appendChild(l); parent.appendChild(i);
   }
-  function digits(v) { return String(v || '').replace(/[^\\d]/g, ''); }
+  function digits(v) { return String(v || '').replace(/[^\d]/g, ''); }
 
   function loadPrices() {
     api('/api/admin/prices', 'GET').then(function (r) {
