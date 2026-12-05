@@ -13,3 +13,4 @@ module.exports = async (req, res) => {
   try { await u.savePrices(r.clean); u.send(res, 200, r.clean); }
   catch (e) { u.send(res, 503, { error: 'Database not reachable.' }); }
 };
+
